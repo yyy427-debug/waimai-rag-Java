@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 1. namespace = Mapper接口全类名 -->
+<mapper namespace="com.example.mapper.StoreMapper">
+
+    <!-- 2. id = 接口方法名，resultType = DTO全类名 -->
+    <select id="selectRecommendStores" resultType="com.example.dto.StoreDTO">
+        SELECT
+        store_id,
+        name,
+        avatar,
+        mark,
+        monthly_sales,
+        distance,
+        starting_price,
+        shipping_dees,
+        delivery_time
+        FROM t_store
+        <!-- 3. 参数名 = @Param("address") -->
+        WHERE address LIKE CONCAT('%', #{address}, '%')
+        ORDER BY monthly_sales DESC
+    </select>
+
+</mapper>

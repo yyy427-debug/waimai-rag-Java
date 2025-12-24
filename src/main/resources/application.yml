@@ -1,0 +1,51 @@
+# 服务器端口
+server:
+  port: 8082
+
+# FastAPI配置
+fastapi:
+  recommend-url: /api/recommend  # FastAPI推荐接口路径
+
+## Redis配置（默认本地）
+#s pring:
+#  redis:
+#    host: localhost
+#    port: 6379
+#    timeout: 2000ms
+
+  # MySQL配置
+spring:
+  datasource:
+    # MySQL 连接 URL（库名 rag-recommed-food，必须与你创建的一致）
+    url: jdbc:mysql://localhost:3306/rag-recommed-food?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&lower_case_table_names=1
+    username: root  # 你的 MySQL 用户名（默认是 root，必须正确）
+    password: 7788yu
+    driver-class-name: com.mysql.cj.jdbc.Driver  # MySQL 8.0+ 驱动类（不能错）
+    # 文件上传配置
+  servlet:
+      multipart:
+        enabled: true  # 启用multipart上传
+        max-file-size: 10MB  # 单个文件最大大小
+        max-request-size: 100MB  # 单次请求最大大小
+        file-size-threshold: 2KB  # 超过该大小的文件写入磁盘
+        location: ${user.home}/temp  # 临时文件存储目录（可选）
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml  # mapper.xml路径
+  type-aliases-package: com.example.entity  # 实体类包路径
+  configuration:
+    map-underscore-to-camel-case: true  # 下划线转驼峰
+
+# Resilience4j熔断配置
+resilience4j:
+  circuitbreaker:
+    instances:
+      fastApiCircuitBreaker:
+        failure-rate-threshold: 50  # 失败率超过50%触发熔断
+        wait-duration-in-open-state: 10000  # 熔断后10秒尝试恢复
+
+python:
+  rag:
+    api:
+      url: http://localhost:8000/api/recommend  # 示例：Python 服务运行在 5000 端口
+
